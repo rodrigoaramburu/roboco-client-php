@@ -1,0 +1,19 @@
+{
+    "name": "rodrigoaramburu/roboco-php-client",
+    "version": "0.1.0",
+    "prefer-stable": true,
+    "minimum-stability": "dev",
+    "type": "library",
+    "autoload": {
+        "psr-4": {
+            "RobocoPHPClient\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Rodrigo Aramburu",
+            "email": "rodrigoaramburu@gmail.com"
+        }
+    ],
+    "require": {}
+}
