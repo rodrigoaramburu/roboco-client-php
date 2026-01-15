@@ -19,7 +19,7 @@ class RobocoClient{
 		
 		
 		$this->sendRawCommand(
-			new RobocoRequest(Target::SYSTEM, 'SETUSERNAME', $username)
+			new RobocoRequest('SYSTEM_SETUSERNAME', $username)
 		);
 		
 
@@ -43,31 +43,40 @@ class RobocoClient{
 		);
 	}
 
-    public function roboMove(): RobocoResponse
+    public function robotMove(): RobocoResponse
     {
        	return $this->sendRawCommand(
-			new RobocoRequest(Target::ROBO, 'MOVE')
+			new RobocoRequest('ROBOT_MOVE')
 		);
     }
 
-    public function roboTurnLeft(): RobocoResponse
+    public function robotTurnLeft(): RobocoResponse
     {
        	return $this->sendRawCommand(
-			new RobocoRequest(Target::ROBO, 'TURN_LEFT')
+			new RobocoRequest('ROBOT_TURN_LEFT')
 		);
     }
 
-    public function roboTurnRight(): RobocoResponse
+    public function robotTurnRight(): RobocoResponse
     {
     	return $this->sendRawCommand(
-			new RobocoRequest(Target::ROBO, 'TURN_RIGHT')
+			new RobocoRequest('ROBOT_TURN_RIGHT')
 		);
+    }
+
+    public function robotScan(Direction $direction): bool
+    {
+    	$response = $this->sendRawCommand(
+			new RobocoRequest( 'ROBOT_SCAN', $direction->name )
+		);
+		
+		return $response->message() === 'EMPTY';
     }
 		
 	public function disconnect(): void
 	{
 		$this->sendRawCommand(
-			new RobocoRequest(Target::SYSTEM, 'DISCONNECT')
+			new RobocoRequest('SYSTEM_DISCONNECT')
 		);
 		socket_close($this->socket);
 	}
@@ -75,10 +84,10 @@ class RobocoClient{
 	public function isFinish(): bool
 	{
 		$response = $this->sendRawCommand(
-			new RobocoRequest(Target::SYSTEM, 'IS_FINISH')
+			new RobocoRequest('SYSTEM_IS_FINISH')
 		);
 		return $response->status() === ResponseStatus::SUCCESS 
-				&& $response->code() === 'LEVEL.FINISHED';
+				&& $response->code() === 'LEVEL_FINISHED';
 	}
 		
 }

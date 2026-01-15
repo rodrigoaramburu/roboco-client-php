@@ -6,23 +6,15 @@ namespace RobocoPHPClient;
 
 class RobocoRequest
 {
-
-    private Target $target;
     private string $command;
     private string $value = "";
 
 
 
-    public function __construct(Target $target, string $command, string $value = "")
+    public function __construct(string $command, string $value = "")
     {
-        $this->target = $target;
         $this->command = $command;
         $this->value = $value;
-    }
-
-    public function target(): Target
-    {
-        return $this->target;
     }
 
     public function command(): string
@@ -38,7 +30,6 @@ class RobocoRequest
     public function toJson(): string
     {
         return json_encode([
-            'target' => $this->target()->name,
             'command' => $this->command(),
             'value' => $this->value()
         ]);
